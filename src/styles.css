@@ -105,3 +105,378 @@ main { grid-column: 2; min-width: 0; }
   .app-shell { display: block; }.sidebar { transform: translateX(-100%); transition: transform .22s ease; }.sidebar.open { transform: translateX(0); }.close-menu { display: grid !important; margin-left: auto; background: rgba(255,255,255,.08); border: 0; color: #fff; }.overlay { display: block; position: fixed; z-index: 25; inset: 0; background: rgba(8,34,57,.38); }main { width: 100%; }.topbar { height: 64px; padding: 0 14px; }.topbar h1 { font-size: 15px; }.menu-button { display: grid !important; margin-right: 8px; }.sync-status span { display: none; }.sync-status { width: 32px; padding: 0; justify-content: center; }.header-avatar { display: none; }.content { padding: 18px 14px 40px; }.page-heading { align-items: flex-end; }.page-heading h2 { font-size: 18px; }.kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }.kpi-card { height: 94px; padding: 10px; gap: 8px; }.kpi-icon { width: 38px; height: 38px; }.kpi-card strong { font-size: 20px; }.kpi-card small { display: none; }.recent-item { grid-template-columns: 38px minmax(0,1fr) 82px; }.recent-item small { display: none; }.toolbar { flex-wrap: wrap; }.search-box { width: 100%; }.filter-select { flex: 1; }.table-card { border-radius: 8px; }.table-wrap { width: 100%; }.sector-panel { grid-template-columns: 1fr; }.map-layout { display: block; }.sector-panel { margin-top: 12px; }.form-grid { grid-template-columns: 1fr; }.full-field { grid-column: 1; }.modal { max-height: calc(100vh - 20px); }.modal-backdrop { padding: 10px; }.bar-row { grid-template-columns: 105px 1fr 34px; }.month-stats { grid-template-columns: repeat(3,1fr); }
 }
 @media print { .sidebar, .topbar, .toolbar, .page-heading { display: none !important; }main { grid-column: 1 / -1; }.content { padding: 0; }.table-card { border: 0; } }
+
+/* Propuesta visual Dashboard V35 - acentos azules */
+:root {
+  --v35-blue: #2563eb;
+  --v35-blue-dark: #173f73;
+  --v35-blue-soft: #eef4ff;
+  --v35-navy: #0b2a4a;
+  --v35-border: #dfe7f1;
+}
+
+.app-shell { background: #f3f6fb; }
+.sidebar { background: linear-gradient(180deg, #0b2a4a 0%, #123c66 100%); }
+.sidebar nav button.active { color: var(--v35-blue-dark); box-shadow: 0 5px 16px rgba(37,99,235,.16); }
+.nav-count, .primary-button, .table-footer button.page-active { background: var(--v35-blue); border-color: var(--v35-blue); }
+.primary-button { box-shadow: 0 7px 18px rgba(37,99,235,.22); }
+.primary-button:hover, .table-footer button.page-active:hover { background: #1d4ed8; }
+.header-avatar { background: var(--v35-blue); color: #fff; }
+.full-button { background: var(--v35-blue-soft); color: var(--v35-blue-dark); }
+.sync-status.online { background: #edf4ff; color: #2563eb; }
+.panel-header button, .row-action { color: var(--v35-blue-dark); }
+.row-action { background: var(--v35-blue-soft); }
+.panel, .table-card, .kpi-card { border-color: var(--v35-border); border-radius: 12px; box-shadow: 0 8px 24px rgba(27,64,103,.055); }
+.topbar { border-bottom-color: var(--v35-border); }
+.kpi-icon.blue { background: var(--v35-blue-soft); color: var(--v35-blue); }
+.sync-ring { background: conic-gradient(var(--v35-blue) 0 90%, #edf1f6 90% 100%); }
+.auth-screen {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(37,99,235,.12), transparent 30%),
+    linear-gradient(145deg, #f5f8fc 0%, #e8eff8 100%);
+}
+.auth-submit { background: var(--v35-blue); }
+
+/* Dashboard V63 - reinterpretación azul */
+body {
+  background:
+    radial-gradient(circle at 78% 8%, rgba(70, 129, 184, .14), transparent 28rem),
+    #edf3f8;
+}
+
+.app-shell {
+  grid-template-columns: 272px minmax(0, 1fr);
+  background:
+    linear-gradient(135deg, rgba(219, 235, 248, .72), rgba(245, 248, 251, .92)),
+    #edf3f8;
+}
+
+.sidebar {
+  top: 18px;
+  left: 18px;
+  width: 236px;
+  height: calc(100vh - 36px);
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 22px;
+  background: rgba(16, 67, 111, .86);
+  box-shadow: 0 24px 70px rgba(24, 61, 96, .22);
+  backdrop-filter: blur(18px) saturate(125%);
+  overflow: hidden;
+}
+
+.brand {
+  height: 86px;
+  padding: 0 18px;
+  border-bottom-color: rgba(255, 255, 255, .12);
+}
+
+.brand-mark {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .94);
+}
+
+.sidebar nav {
+  padding: 16px 12px;
+  gap: 7px;
+}
+
+.sidebar nav button,
+.sidebar-footer > button {
+  height: 46px;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, .78);
+}
+
+.sidebar nav button.active {
+  background: rgba(255, 255, 255, .96);
+  color: #154e82;
+  box-shadow: 0 10px 24px rgba(5, 35, 66, .16);
+}
+
+.nav-count {
+  background: #69a8db;
+  color: #fff;
+}
+
+.sidebar-footer {
+  border-top-color: rgba(255, 255, 255, .12);
+}
+
+.avatar {
+  background: #77b5e7;
+}
+
+main {
+  margin: 18px 18px 18px 0;
+  min-height: calc(100vh - 36px);
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 22px;
+  background: rgba(248, 251, 254, .72);
+  box-shadow: 0 24px 70px rgba(24, 61, 96, .13);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.topbar {
+  height: 74px;
+  background: rgba(248, 251, 254, .82);
+  border-bottom: 1px solid rgba(205, 218, 230, .82);
+}
+
+.topbar h1 {
+  color: #183b5b;
+}
+
+.content {
+  max-width: none;
+  padding: 26px 28px 44px;
+}
+
+.page-heading h2 {
+  color: #183b5b;
+  font-size: 27px;
+}
+
+.primary-button,
+.table-footer button.page-active {
+  background: #1f63a6;
+  border-color: #1f63a6;
+  border-radius: 12px;
+}
+
+.primary-button:hover {
+  background: #174f89;
+}
+
+.kpi-grid {
+  gap: 12px;
+}
+
+.kpi-card {
+  height: 118px;
+  border: 1px solid rgba(210, 223, 235, .88);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 12px 32px rgba(30, 68, 105, .07);
+  backdrop-filter: blur(10px);
+}
+
+.kpi-card strong {
+  color: #174d7b;
+}
+
+.kpi-icon {
+  border-radius: 14px;
+}
+
+.kpi-icon.blue,
+.kpi-icon.purple {
+  background: #eaf3fc;
+  color: #1f63a6;
+}
+
+.dashboard-grid {
+  gap: 12px;
+}
+
+.panel,
+.table-card {
+  border: 1px solid rgba(210, 223, 235, .88);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 12px 32px rgba(30, 68, 105, .07);
+  backdrop-filter: blur(10px);
+}
+
+.summary-panel {
+  background:
+    linear-gradient(145deg, rgba(213, 232, 248, .88), rgba(255, 255, 255, .86));
+}
+
+.sync-ring {
+  background: conic-gradient(#1f63a6 0 90%, #dbe8f3 90% 100%);
+}
+
+.panel-header {
+  border-bottom-color: #e8eef4;
+}
+
+.recent-icon {
+  border-radius: 12px;
+  background: #eaf3fc;
+  color: #1f63a6;
+}
+
+.toolbar .search-box,
+.filter-select,
+.secondary-button {
+  border-radius: 12px;
+}
+
+.table-footer button.page-active {
+  border-radius: 8px;
+}
+
+.auth-card {
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 70px rgba(24, 61, 96, .16);
+}
+
+.auth-screen {
+  background:
+    radial-gradient(circle at 72% 18%, rgba(70, 129, 184, .18), transparent 32rem),
+    linear-gradient(145deg, #edf4fa 0%, #dceaf5 100%);
+}
+
+.auth-submit {
+  background: #1f63a6;
+  border-radius: 12px;
+}
+
+@media (max-width: 720px) {
+  .app-shell { display: block; }
+  .sidebar {
+    top: 0;
+    left: 0;
+    width: 238px;
+    height: 100vh;
+    border-radius: 0 18px 18px 0;
+  }
+  main {
+    margin: 0;
+    min-height: 100vh;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+/* Login liquid glass - interpretación azul */
+.auth-screen {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100vh;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(120deg, rgba(231, 242, 252, .74), rgba(16, 73, 125, .16)),
+    radial-gradient(circle at 18% 20%, #edf7ff 0 8%, transparent 32%),
+    radial-gradient(circle at 82% 78%, #73aee0 0 4%, transparent 31%),
+    linear-gradient(145deg, #dcecf8 0%, #a8cae8 48%, #edf6fc 100%);
+  box-shadow: none;
+}
+
+.auth-screen::before,
+.auth-screen::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: .7;
+}
+
+.auth-screen::before {
+  width: 360px;
+  height: 360px;
+  left: -110px;
+  bottom: -170px;
+  background: rgba(73, 143, 196, .42);
+  box-shadow: 500px -410px 0 rgba(255, 255, 255, .32);
+}
+
+.auth-screen::after {
+  width: 220px;
+  height: 220px;
+  right: 8%;
+  top: 10%;
+  background: rgba(255, 255, 255, .34);
+  box-shadow: -70vw 42vh 0 rgba(39, 111, 173, .16);
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: min(430px, calc(100% - 32px));
+  gap: 16px;
+  border: 1px solid rgba(255, 255, 255, .62);
+  border-radius: 26px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .66), rgba(235, 246, 253, .34));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .82),
+    0 28px 80px rgba(21, 72, 119, .24);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+
+.auth-card::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 24px;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.34), transparent 28%, transparent 72%, rgba(255,255,255,.12));
+}
+
+.auth-brand,
+.auth-card h1,
+.auth-card > p,
+.auth-card label,
+.auth-error,
+.auth-submit {
+  position: relative;
+  z-index: 2;
+}
+
+.auth-brand img {
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .58);
+  box-shadow: 0 8px 20px rgba(31, 83, 130, .12);
+}
+
+.auth-card h1 {
+  color: #153d63;
+  font-size: 26px;
+}
+
+.auth-card > p {
+  color: #557795;
+}
+
+.auth-card label {
+  color: #3d6689;
+}
+
+.auth-card input {
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .53);
+  color: #173f63;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .78),
+    0 8px 22px rgba(45, 96, 142, .06);
+  backdrop-filter: blur(10px);
+}
+
+.auth-card input:focus {
+  border-color: rgba(43, 112, 177, .62);
+  box-shadow: 0 0 0 4px rgba(81, 147, 207, .16);
+}
+
+.auth-submit {
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #397fb7, #1e5f99);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    0 12px 26px rgba(30, 95, 153, .28);
+  backdrop-filter: blur(8px);
+}
