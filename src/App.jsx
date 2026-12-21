@@ -192,7 +192,7 @@ export default function App() {
         <nav>
           <button className={view === 'inicio' ? 'active' : ''} onClick={() => setView('inicio')}><Home size={19} />Inicio</button>
           <button className={view === 'reportes' ? 'active' : ''} onClick={() => setView('reportes')}><ClipboardList size={19} />Reportes<span className="nav-count">{reports.length}</span></button>
-          <button className={view === 'mapa' ? 'active' : ''} onClick={() => setView('mapa')}><LocateFixed size={19} />Mapa de sectores</button>
+          <button className={view === 'mapa' ? 'active' : ''} onClick={() => setView('mapa')}><LocateFixed size={19} />Mapa del acueducto</button>
           <button className={view === 'estadisticas' ? 'active' : ''} onClick={() => setView('estadisticas')}><BarChart3 size={19} />Estadísticas</button>
         </nav>
         <div className="sidebar-footer">
@@ -206,7 +206,7 @@ export default function App() {
         <header className="topbar">
           <div className="topbar-left">
             <IconButton label="Abrir menú" className="menu-button" onClick={() => setMenuOpen(true)}><Menu size={22} /></IconButton>
-            <h1>{view === 'inicio' ? 'Panel de control' : view === 'reportes' ? 'Reportes de averías' : view === 'mapa' ? 'Mapa de sectores' : 'Estadísticas'}</h1>
+            <h1>{view === 'inicio' ? 'Panel de control' : view === 'reportes' ? 'Reportes de averías' : view === 'mapa' ? 'Mapa del acueducto Puerto Ordaz' : 'Estadísticas'}</h1>
           </div>
           <div className="topbar-actions">
             <div className={`sync-status ${online ? 'online' : 'offline'}`}>
@@ -446,7 +446,7 @@ function ReportModal({ onClose, onSave }) {
           <label className="full-field">Título del reporte<input required name="title" value={form.title} onChange={update} placeholder="Ej: Fuga de agua visible" /></label>
           <label>Tipo de avería<select required name="type" value={form.type} onChange={update}><option value="">Seleccionar</option><option>Fuga de tubería</option><option>Tubería rota</option><option>Baja presión</option><option>Sin agua</option><option>Daño en hidrante</option><option>Avería de motor/bomba</option><option>Motor o bomba fuera de servicio</option><option>Falta de suministro por sector</option></select></label>
           <label>Prioridad<select name="priority" value={form.priority} onChange={update}><option>Baja</option><option>Media</option><option>Alta</option></select></label>
-          <label>Sector<select required name="sector" value={form.sector} onChange={update}><option value="">Seleccionar</option><option>Curagua</option><option>San Félix</option><option>Vista al Sol</option><option>Alta Vista</option><option>Los Olivos</option><option>Villa Asia</option><option>Unare</option><option>Castellana</option><option>Castillito</option><option>Otro sector de Puerto Ordaz</option></select></label>
+          <label>Sector<select required name="sector" value={form.sector} onChange={update}><option value="">Seleccionar</option><option>Curagua</option><option>Caujaro</option><option>San Félix</option><option>Vista al Sol</option><option>Alta Vista</option><option>Los Olivos</option><option>Villa Asia</option><option>Unare</option><option>Castellana</option><option>Castillito</option><option>Otro sector de Puerto Ordaz</option></select></label>
           <label>Zona<select required name="zone" value={form.zone} onChange={update}><option value="">Seleccionar</option><option>Zona Oeste</option><option>Zona Norte</option><option>Zona Central</option><option>Zona Este</option><option>Corredor Curagua - Castillito</option></select></label>
           <label className="full-field">Dirección o punto de referencia<input required name="address" value={form.address} onChange={update} placeholder="Avenida, calle, sector..." /></label>
           <label className="full-field">Descripción<textarea name="description" value={form.description} onChange={update} placeholder="Detalles adicionales de la avería..." /></label>
@@ -464,9 +464,9 @@ function ReportModal({ onClose, onSave }) {
 
 function MapView() {
   const sectors = [
-    ['Curagua', '1 reporte', 'orange'], ['San Félix', '3 reportes', 'blue'],
-    ['Alta Vista', '2 reportes', 'green'], ['Castellana', '1 reporte', 'purple'],
-    ['Villa Asia', '1 reporte', 'orange'], ['Castillito', '1 reporte', 'blue'],
+    ['Curagua', 'Corredor oeste', 'orange'],
+    ['Caujaro', 'Sector del corredor', 'blue'],
+    ['Castillito', 'Corredor este', 'green'],
   ]
   return <section className="map-layout"><div className="panel map-panel"><div className="map-grid"><div className="road r1" /><div className="road r2" /><div className="road r3" /><div className="road r4" />{sectors.map(([name, info, color], i) => <div className={`sector-pin ${color} pin${i}`} key={name}><LocateFixed size={18} /><b>{name}</b><span>{info}</span></div>)}</div></div><div className="panel sector-panel"><h3>Estado por sectores</h3>{sectors.map(([name, info, color]) => <div className="sector-row" key={name}><i className={color} /><div><strong>{name}</strong><span>{info}</span></div><ChevronDown size={16} /></div>)}</div></section>
 }
