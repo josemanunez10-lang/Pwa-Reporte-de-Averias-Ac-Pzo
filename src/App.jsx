@@ -3,6 +3,7 @@ import {
   AlertTriangle, BarChart3, Bell, ChevronDown, ClipboardList,
   Download, FileText, Filter, Home, LocateFixed, Menu, Plus,
   RefreshCw, Search, Settings, Upload, User, Wifi, WifiOff, X,
+  Eye, EyeOff, LockKeyhole, Mail,
 } from 'lucide-react'
 import { db } from './db'
 import { syncOutbox, hasRealConnection } from './syncEngine'
@@ -284,6 +285,7 @@ function getInitials(email) {
 function LoginView({ onSignIn }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -313,30 +315,46 @@ function LoginView({ onSignIn }) {
         <p>Accede con tu cuenta operativa.</p>
         <label>
           Correo electrónico
-          <input
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={event => setEmail(event.target.value)}
-            placeholder="usuario@hidroven.com"
-          />
+          <span className="auth-field">
+            <Mail className="auth-field-icon" size={18} aria-hidden="true" />
+            <input
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={event => setEmail(event.target.value)}
+              placeholder="usuario@hidroven.com"
+            />
+          </span>
         </label>
         <label>
           Contraseña
-          <input
-            type="password"
-            autoComplete="current-password"
-            required
-            value={password}
-            onChange={event => setPassword(event.target.value)}
-            placeholder="Tu contraseña"
-          />
+          <span className="auth-field">
+            <LockKeyhole className="auth-field-icon" size={18} aria-hidden="true" />
+            <input
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={event => setPassword(event.target.value)}
+              placeholder="Tu contraseña"
+            />
+            <button
+              className="auth-password-toggle"
+              type="button"
+              onClick={() => setShowPassword(current => !current)}
+              aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              aria-pressed={showPassword}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </span>
         </label>
         {error && <div className="auth-error" role="alert">{error}</div>}
         <button className="primary-button auth-submit" type="submit" disabled={loading}>
           {loading ? 'Ingresando...' : 'Ingresar'}
         </button>
+        <div className="auth-security"><LockKeyhole size={14} aria-hidden="true" /> Acceso seguro para personal autorizado</div>
       </form>
     </main>
   )
