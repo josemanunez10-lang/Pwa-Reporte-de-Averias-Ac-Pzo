@@ -184,7 +184,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
+      <aside className={`sidebar sidebar-v5 ${menuOpen ? 'open' : ''}`}>
         <div className="brand">
           <div className="brand-mark"><img src="/logo-hidroven.webp" alt="Hidroven" /></div>
           <div><strong>Averías AC</strong><span>Puerto Ordaz</span></div>
