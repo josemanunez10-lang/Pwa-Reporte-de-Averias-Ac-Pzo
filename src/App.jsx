@@ -193,7 +193,7 @@ export default function App() {
         <nav>
           <button className={view === 'inicio' ? 'active' : ''} onClick={() => setView('inicio')}><Home size={19} />Inicio</button>
           <button className={view === 'reportes' ? 'active' : ''} onClick={() => setView('reportes')}><ClipboardList size={19} />Reportes<span className="nav-count">{reports.length}</span></button>
-          <button className={view === 'mapa' ? 'active' : ''} onClick={() => setView('mapa')}><LocateFixed size={19} />Mapa del acueducto</button>
+          <button className={view === 'mapa' ? 'active' : ''} onClick={() => setView('mapa')}><LocateFixed size={19} />Mapa de averías</button>
           <button className={view === 'estadisticas' ? 'active' : ''} onClick={() => setView('estadisticas')}><BarChart3 size={19} />Estadísticas</button>
         </nav>
         <div className="sidebar-footer">
@@ -207,7 +207,7 @@ export default function App() {
         <header className="topbar">
           <div className="topbar-left">
             <IconButton label="Abrir menú" className="menu-button" onClick={() => setMenuOpen(true)}><Menu size={22} /></IconButton>
-            <h1>{view === 'inicio' ? 'Panel de control' : view === 'reportes' ? 'Reportes de averías' : view === 'mapa' ? 'Mapa del acueducto Puerto Ordaz' : 'Estadísticas'}</h1>
+            <h1>{view === 'inicio' ? 'Panel de control' : view === 'reportes' ? 'Reportes de averías' : view === 'mapa' ? 'Mapa de averías' : 'Estadísticas'}</h1>
           </div>
           <div className="topbar-actions">
             <div className={`sync-status ${online ? 'online' : 'offline'}`}>
