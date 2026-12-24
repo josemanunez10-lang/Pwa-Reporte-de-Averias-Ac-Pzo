@@ -561,11 +561,11 @@ main {
   }
 }
 
-/* Glass Sidebar V5 */
+/* Glass Sidebar V5 - azul profundo / eléctrico */
 body {
   background:
-    radial-gradient(circle at 78% 8%, rgba(80, 156, 219, .18), transparent 28rem),
-    radial-gradient(circle at 34% 92%, rgba(124, 189, 229, .13), transparent 25rem),
+    radial-gradient(circle at 78% 8%, rgba(21, 115, 255, .16), transparent 28rem),
+    radial-gradient(circle at 34% 92%, rgba(0, 200, 255, .10), transparent 25rem),
     #edf3f8;
 }
 
@@ -583,11 +583,11 @@ body {
   border: 1px solid rgba(255, 255, 255, .22);
   border-radius: 22px;
   background:
-    linear-gradient(155deg, rgba(25, 91, 148, .88), rgba(7, 43, 79, .94)),
-    #0b3158;
+    linear-gradient(155deg, rgba(10, 52, 101, .94), rgba(3, 18, 43, .97)),
+    #06172f;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .24),
-    0 24px 60px rgba(13, 49, 82, .28);
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    0 24px 60px rgba(3, 18, 43, .38);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
 }
@@ -643,12 +643,13 @@ body {
 }
 
 .sidebar-v5 nav button.active {
-  border-color: rgba(255,255,255,.66);
-  background: rgba(255,255,255,.92);
-  color: #174c78;
+  border-color: rgba(91, 183, 255, .82);
+  background: linear-gradient(135deg, #1573ff, #0a55d8);
+  color: #fff;
   box-shadow:
-    inset 0 1px 0 #fff,
-    0 10px 24px rgba(2,31,58,.24);
+    inset 0 1px 0 rgba(255,255,255,.38),
+    0 10px 26px rgba(21,115,255,.38),
+    0 0 18px rgba(21,115,255,.20);
 }
 
 .sidebar-v5 nav button.active::before {
@@ -658,12 +659,12 @@ body {
   width: 3px;
   height: 22px;
   border-radius: 0 4px 4px 0;
-  background: #65afe2;
-  box-shadow: 0 0 12px rgba(101,175,226,.82);
+  background: #00c8ff;
+  box-shadow: 0 0 14px rgba(0,200,255,.92);
 }
 
 .sidebar-v5 .nav-count {
-  background: rgba(104,176,225,.95);
+  background: #1573ff;
   box-shadow: 0 5px 12px rgba(16,70,118,.24);
 }
 
@@ -694,11 +695,12 @@ body {
 .toolbar .search-box,
 .filter-select,
 .secondary-button {
-  border: 1px solid rgba(255,255,255,.82);
-  background: rgba(255,255,255,.74);
+  border: 1px solid rgba(255,255,255,.88);
+  background: rgba(244,249,255,.78);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.86),
-    0 12px 30px rgba(44,82,113,.08);
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 0 0 1px rgba(79,159,234,.10),
+    0 12px 30px rgba(44,82,113,.10);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
@@ -707,10 +709,11 @@ body {
 .kpi-card:hover,
 .dashboard-grid > .panel:hover {
   transform: translateY(-3px);
-  border-color: rgba(126,180,224,.52);
+  border-color: rgba(21,115,255,.42);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.9),
-    0 18px 38px rgba(44,82,113,.13);
+    inset 0 1px 0 rgba(255,255,255,.92),
+    0 18px 38px rgba(44,82,113,.13),
+    0 0 22px rgba(21,115,255,.10);
 }
 
 .icon-button,
@@ -726,8 +729,46 @@ body {
 }
 
 .icon-button:hover {
-  border-color: rgba(78,139,192,.38);
-  box-shadow: 0 8px 18px rgba(45,91,131,.12);
+  border-color: rgba(21,115,255,.38);
+  box-shadow: 0 8px 18px rgba(21,115,255,.16);
+}
+
+.primary-button {
+  border: 1px solid rgba(117, 190, 255, .72);
+  background: linear-gradient(135deg, #1573ff, #0a55d8);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 8px 22px rgba(21,115,255,.32);
+}
+
+.primary-button:hover {
+  background: linear-gradient(135deg, #2583ff, #0962ef);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    0 10px 26px rgba(21,115,255,.42),
+    0 0 18px rgba(0,200,255,.16);
+}
+
+.kpi-icon,
+.recent-icon {
+  position: relative;
+}
+
+.kpi-icon.blue,
+.kpi-icon.purple,
+.recent-icon {
+  color: #1573ff;
+}
+
+.kpi-icon.blue::after,
+.recent-icon::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00c8ff;
+  box-shadow: 0 0 8px rgba(0,200,255,.85);
 }
 
 @media (max-width: 720px) {
